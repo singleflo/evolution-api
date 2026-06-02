@@ -387,7 +387,11 @@ export class BusinessStartupService extends ChannelStartupService {
       let messageRaw: any;
       let pushName: any;
 
-      if (received.contacts) pushName = received.contacts[0].profile.name;
+      const incomingContact = received?.contacts?.[0];
+      if (incomingContact) {
+        // Guard missing contact fields: status webhooks include `contacts` without `profile` (upstream #2514)
+        pushName = incomingContact.profile?.name ?? incomingContact.name ?? incomingContact.wa_id ?? undefined;
+      }
 
       if (received.messages) {
         const message = received.messages[0]; // Añadir esta línea para definir message
