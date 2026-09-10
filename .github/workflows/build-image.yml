@@ -35,5 +35,5 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: |
-            ghcr.io/singleflo/evolution-api:2.3.7-fix2514
+            ghcr.io/singleflo/evolution-api:2.3.7-fix2514.512
             ghcr.io/singleflo/evolution-api:latest

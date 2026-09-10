@@ -497,6 +497,17 @@ export class BaileysStartupService extends ChannelStartupService {
         },
       });
 
+      // Issue #512: reset presence to unavailable after connect, otherwise the
+      // WhatsApp server keeps treating this session as an active companion and
+      // mutes notification sounds on the linked phone. Runs on every reconnect.
+      if (!this.localSettings.alwaysOnline) {
+        try {
+          await this.client.sendPresenceUpdate('unavailable');
+        } catch (error) {
+          this.logger.warn('Failed to reset presence to unavailable: ' + error.toString());
+        }
+      }
+
       if (this.configService.get<Chatwoot>('CHATWOOT').ENABLED && this.localChatwoot?.enabled) {
         this.chatwootService.eventWhatsapp(
           Events.CONNECTION_UPDATE,
